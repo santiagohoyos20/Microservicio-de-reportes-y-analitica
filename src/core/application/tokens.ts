@@ -1,0 +1,1 @@
+export const ALERTA_REPOSITORY = Symbol('ALERTA_REPOSITORY');

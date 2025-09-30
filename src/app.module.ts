@@ -1,11 +1,7 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { ReporteAnaliticaModule } from './infrastructure/modules/reporte-analitica.module';
+import { AlertaModule } from './interface/http/modules/alerta.module';
 
 @Module({
-  imports: [ReporteAnaliticaModule],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [AlertaModule],
 })
 export class AppModule {}

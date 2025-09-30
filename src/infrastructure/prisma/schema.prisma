@@ -1,0 +1,20 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Resto de tus modelos…
+model Alerta {
+  id_alerta   BigInt   @id @default(autoincrement())
+  id_admin    BigInt
+  titulo      String
+  descripcion String
+  fecha_hora  DateTime
+  estado      String
+
+  @@map("alertas")
+}
