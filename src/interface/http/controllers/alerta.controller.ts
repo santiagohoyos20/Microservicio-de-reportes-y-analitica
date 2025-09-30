@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Body, Param } from '@nestjs/common';
-import { AlertaService } from '../../core/application/services/alerta.service';
-import { CreateAlertaDto } from '../../core/application/dto/create-alerta.dto';
-import { AlertaDto } from '../../core/application/dto/alerta.dto';
+import { AlertaService } from '../../../core/application/services/alerta.service';
+import * as createAlertaDto from '../../../core/application/dto/create-alerta.dto';
+import { AlertaDto } from '../../../core/application/dto/alerta.dto';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 
 @ApiTags('alertas')
@@ -11,7 +11,7 @@ export class AlertaController {
 
   @Post()
   @ApiOperation({ summary: 'Crear nueva alerta' })
-  async create(@Body() dto: CreateAlertaDto): Promise<AlertaDto> {
+  async create(@Body() dto: createAlertaDto.CreateAlertaDto): Promise<AlertaDto> {
     return this.service.create(dto);
   }
 

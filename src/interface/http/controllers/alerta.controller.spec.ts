@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { AlertaController } from './alerta.controller';
-import { AlertaService } from '../../core/application/services/alerta.service';
-import { CreateAlertaDto } from '../../core/application/dto/create-alerta.dto';
-import { AlertaDto } from '../../core/application/dto/alerta.dto';
+import { AlertaService } from '../../../core/application/services/alerta.service';
+import { CreateAlertaDto } from '../../../core/application/dto/create-alerta.dto';
+import { AlertaDto } from '../../../core/application/dto/alerta.dto';
 
 describe('AlertaController', () => {
   let controller: AlertaController;

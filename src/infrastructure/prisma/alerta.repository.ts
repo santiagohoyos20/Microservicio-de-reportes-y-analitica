@@ -1,8 +1,8 @@
 
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../infrastructure/prisma/prisma.service';
-import { AlertaRepositoryPort } from '../../domain/ports/alerta.repository.port';
-import { Alerta } from '../../domain/entities/alerta.entity';
+import { PrismaService } from './prisma.service';
+import { AlertaRepositoryPort } from '../../core/domain/ports/alerta.repository.port';
+import { Alerta } from '../../core/domain/entities/alerta.entity';
 
 @Injectable()
 export class AlertaRepository implements AlertaRepositoryPort {
