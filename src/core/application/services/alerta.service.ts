@@ -1,4 +1,3 @@
-// src/core/application/services/alerta.service.ts
 import { Injectable, Inject } from '@nestjs/common';
 import * as alertaRepositoryPort from '../../domain/ports/alerta.repository.port';
 import { ALERTA_REPOSITORY } from '../tokens';

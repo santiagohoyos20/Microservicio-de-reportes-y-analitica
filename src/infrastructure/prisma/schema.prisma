@@ -7,7 +7,6 @@ generator client {
   provider = "prisma-client-js"
 }
 
-// Resto de tus modelos…
 model Alerta {
   id_alerta   BigInt   @id @default(autoincrement())
   id_admin    BigInt
@@ -17,4 +16,33 @@ model Alerta {
   estado      String
 
   @@map("alertas")
+}
+
+// Nuevos modelos para telemetría
+model TelemetriaRegistro {
+  id           BigInt   @id @default(autoincrement())
+  vehicle_id   String
+  latitud      Float
+  longitud     Float
+  timestamp    DateTime
+  creado_en    DateTime @default(now())
+
+  @@map("telemetria_registros")
+  @@index([vehicle_id])
+  @@index([timestamp])
+}
+
+model ReporteAlerta {
+  id_reporte      BigInt   @id @default(autoincrement())
+  id_alerta       BigInt
+  vehicle_id      String
+  latitud         Float
+  longitud        Float
+  timestamp       DateTime
+  distancia_km    Float?
+  creado_en       DateTime @default(now())
+
+  @@map("reporte_alertas")
+  @@index([id_alerta])
+  @@index([vehicle_id])
 }
